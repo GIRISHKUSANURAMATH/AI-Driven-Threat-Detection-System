@@ -515,3 +515,23 @@ and `docs/REMAINING_LIMITATIONS.md`.
 
 **Remaining.** The alert workflow on Windows (`scripts\verify_alert_workflow.ps1
 -Confirm`), the favicon decision, and a clean installation on a second Windows machine.
+
+## Releases 1.0.4 to 1.0.8: current status (2026-11-26)
+
+Where this section and the checklist table or the 1.0.3 section above differ, this
+section is current. Changes per release are in `CHANGELOG.md`; the evidence is in
+`docs/FINAL_RELEASE_REPORT.md` and `docs/FINAL_WINDOWS_VERIFICATION.md`.
+
+**Resolved since 1.0.3.**
+* Alert workflow on Windows: `scripts\verify_alert_workflow.ps1 -Confirm` passed on
+  2026-11-26, all 29 checks.
+* Favicon: `frontend\public\favicon.svg` is the original SVG again (Preflight, 233 of
+  233 files).
+
+**Release 1.0.8 test totals.** Windows: backend 1,911 passed and 31 skipped, ML 113
+passed, frontend 41 passed. Workspace: backend 1,935 passed and 7 skipped. No test
+failed.
+
+**Remaining.** A clean installation on a second Windows machine (optional; a clean
+installation on Linux passed). The model is still the provisional research model
+described in `docs/REMAINING_LIMITATIONS.md`.
