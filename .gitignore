@@ -1,0 +1,39 @@
+# Environments and secrets
+.venv/
+.env
+# Raw datasets (licence: do not redistribute)
+data/raw/*
+!data/raw/.gitkeep
+# Trained model files: derived from academic-use data, and joblib files run code
+# when loaded, so they are rebuilt locally with scripts/train_models.ps1 instead.
+models/*
+!models/.gitkeep
+# Generated at run time
+logs/
+env_report.txt
+reports/_synthetic_smoke/
+# Written by threat_ml.train and threat_ml.promote: candidate and dataset-check reports,
+# superseded reports, and the promotion log (it records the operating-system username).
+# The aggregate reports of the active model in reports/ stay public.
+reports/candidates/
+reports/history/
+reports/promotions.log
+# The round-1 experiment's progress log records the local project path; its figures are
+# all in the published plan.json, selection.json and results files of the same folder.
+reports/experiments/round1-20261112-144814/experiment.log
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+*.db
+*.db-wal
+*.db-shm
+# Local state: the application database folder (results files, PID/stop/lock files),
+# backups (database copies and their records) and test uploads (rows derived from
+# UNSW-NB15: do not redistribute)
+data/app/
+backups/
+data/test_uploads/

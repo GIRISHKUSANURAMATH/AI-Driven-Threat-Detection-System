@@ -1,0 +1,5 @@
+# Store and check out every file byte for byte: no end-of-line conversion, whatever a
+# user's core.autocrlf or core.eol setting. The SHA-256 values in
+# scripts/release_manifest.sha256 are of the exact bytes, so a converted checkout would
+# fail the manifest check. Source files use LF; a few generated reports use CRLF.
+* -text

@@ -1,0 +1,4 @@
+# Backend test dependencies. pytest, ruff and mypy are already pinned in ml\requirements-dev.txt.
+# httpx2 is the HTTP client Starlette's TestClient expects from Starlette 1.10 onwards
+# (using the older httpx package there is deprecated). pip-audit is added in stage B8.
+httpx2==2.16.2

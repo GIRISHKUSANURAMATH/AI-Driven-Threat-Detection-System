@@ -1,0 +1,561 @@
+{
+  "training_file_smaller_than_testing_file": false,
+  "training_partition": {
+    "rows_raw": 175341,
+    "dropped_columns": [
+      "id"
+    ],
+    "non_numeric_values": 0,
+    "negative_values": 0,
+    "missing_feature_cells": 0,
+    "rows_missing_label": 0,
+    "rows_label_category_mismatch": 0,
+    "rows_clean": 175341,
+    "duplicate_rows_removed": 67601,
+    "rows_with_conflicting_labels": 8472,
+    "rows_in_training_pool": 107740
+  },
+  "testing_partition": {
+    "rows_raw": 82332,
+    "dropped_columns": [
+      "id"
+    ],
+    "non_numeric_values": 0,
+    "negative_values": 0,
+    "missing_feature_cells": 0,
+    "rows_missing_label": 0,
+    "rows_label_category_mismatch": 0,
+    "rows_clean": 82332,
+    "exact_duplicate_rows_kept": 28386
+  },
+  "splits": {
+    "train_fit_rows": 86206,
+    "validation_rows": 21534,
+    "test_rows": 82332,
+    "validation_rows_with_feature_twin_in_train_fit": 0
+  },
+  "validation_split": {
+    "strategy": "stratified sampling of whole feature-identical groups",
+    "feature_groups": 101040,
+    "conflicting_groups": 1772,
+    "rows_in_conflicting_groups": 8472,
+    "conflicting_groups_mixing_benign_and_attack": 229,
+    "groups_on_both_sides": 0,
+    "validation_row_share": 0.1999,
+    "single_group_classes_kept_in_training": [],
+    "classes_rescued_from_validation_only": [],
+    "classes_absent_from_validation": [],
+    "per_class": {
+      "Analysis": {
+        "train_fit": 1280,
+        "validation": 314,
+        "validation_share": 0.197,
+        "rows_in_conflicting_groups": 1201
+      },
+      "Backdoor": {
+        "train_fit": 1228,
+        "validation": 307,
+        "validation_share": 0.2,
+        "rows_in_conflicting_groups": 1132
+      },
+      "DoS": {
+        "train_fit": 3045,
+        "validation": 761,
+        "validation_share": 0.1999,
+        "rows_in_conflicting_groups": 1329
+      },
+      "Exploits": {
+        "train_fit": 15880,
+        "validation": 3964,
+        "validation_share": 0.1998,
+        "rows_in_conflicting_groups": 1427
+      },
+      "Fuzzers": {
+        "train_fit": 12926,
+        "validation": 3224,
+        "validation_share": 0.1996,
+        "rows_in_conflicting_groups": 1548
+      },
+      "Generic": {
+        "train_fit": 3338,
+        "validation": 843,
+        "validation_share": 0.2016,
+        "rows_in_conflicting_groups": 277
+      },
+      "Normal": {
+        "train_fit": 41511,
+        "validation": 10379,
+        "validation_share": 0.2,
+        "rows_in_conflicting_groups": 229
+      },
+      "Reconnaissance": {
+        "train_fit": 6024,
+        "validation": 1498,
+        "validation_share": 0.1991,
+        "rows_in_conflicting_groups": 1313
+      },
+      "Shellcode": {
+        "train_fit": 873,
+        "validation": 218,
+        "validation_share": 0.1998,
+        "rows_in_conflicting_groups": 6
+      },
+      "Worms": {
+        "train_fit": 101,
+        "validation": 26,
+        "validation_share": 0.2047,
+        "rows_in_conflicting_groups": 10
+      }
+    }
+  },
+  "train_test_overlap": {
+    "definition": "Two rows are feature-identical when every column in schema.MODEL_FEATURES (the model's inputs) is equal. The row id, the labels and the excluded columns ['stcpb', 'dtcpb'] are not compared, so feature-identical rows can still differ in the original CSV.",
+    "used_to_change_training_data": false,
+    "test_rows": 82332,
+    "versus_train_fit": {
+      "shared_feature_groups": 1040,
+      "train_fit_rows_matched": 1400,
+      "test_rows_matched": 6889,
+      "test_rows_matched_share": 0.0837,
+      "test_rows_matched_by_class": {
+        "DoS": 1621,
+        "Exploits": 1464,
+        "Generic": 1359,
+        "Normal": 1151,
+        "Reconnaissance": 972,
+        "Fuzzers": 210,
+        "Analysis": 99,
+        "Shellcode": 9,
+        "Backdoor": 4
+      }
+    },
+    "versus_validation": {
+      "shared_feature_groups": 263,
+      "validation_rows_matched": 323,
+      "test_rows_matched": 1653,
+      "test_rows_matched_share": 0.0201,
+      "test_rows_matched_by_class": {
+        "DoS": 383,
+        "Generic": 363,
+        "Exploits": 338,
+        "Normal": 322,
+        "Reconnaissance": 166,
+        "Fuzzers": 51,
+        "Analysis": 26,
+        "Shellcode": 4
+      }
+    },
+    "versus_either": {
+      "shared_feature_groups": 1303,
+      "test_rows_matched": 8542,
+      "test_rows_matched_share": 0.1038,
+      "test_rows_matched_in_both": 0,
+      "test_rows_matched_in_validation_only": 1653
+    }
+  },
+  "label_conflict_ceilings": {
+    "definition": "A deterministic model gives feature-identical rows the same prediction. Where such rows carry different labels, at most the most frequent label in each feature group can be predicted correctly. The ceiling is that best case, summed over all groups, as a share of rows. It is an upper bound on accuracy for any model, not an expected score.",
+    "used_to_change_training_data": false,
+    "test": {
+      "rows": 82332,
+      "feature_groups": 53946,
+      "conflicting_groups": 575,
+      "rows_in_conflicting_groups": 8809,
+      "rows_in_conflicting_groups_share": 0.107,
+      "multiclass_correct_at_best": 77064,
+      "multiclass_accuracy_ceiling": 0.936015,
+      "binary_correct_at_best": 82326,
+      "binary_accuracy_ceiling": 0.999927,
+      "per_class": {
+        "Analysis": {
+          "rows": 677,
+          "rows_in_conflicting_groups": 619,
+          "share": 0.9143
+        },
+        "Backdoor": {
+          "rows": 583,
+          "rows_in_conflicting_groups": 526,
+          "share": 0.9022
+        },
+        "DoS": {
+          "rows": 4089,
+          "rows_in_conflicting_groups": 2830,
+          "share": 0.6921
+        },
+        "Exploits": {
+          "rows": 11132,
+          "rows_in_conflicting_groups": 3190,
+          "share": 0.2866
+        },
+        "Fuzzers": {
+          "rows": 6062,
+          "rows_in_conflicting_groups": 1257,
+          "share": 0.2074
+        },
+        "Generic": {
+          "rows": 18871,
+          "rows_in_conflicting_groups": 31,
+          "share": 0.0016
+        },
+        "Normal": {
+          "rows": 37000,
+          "rows_in_conflicting_groups": 8,
+          "share": 0.0002
+        },
+        "Reconnaissance": {
+          "rows": 3496,
+          "rows_in_conflicting_groups": 346,
+          "share": 0.099
+        },
+        "Shellcode": {
+          "rows": 378,
+          "rows_in_conflicting_groups": 1,
+          "share": 0.0026
+        },
+        "Worms": {
+          "rows": 44,
+          "rows_in_conflicting_groups": 1,
+          "share": 0.0227
+        }
+      }
+    },
+    "test_rows_matching_train_fit": {
+      "rows": 6889,
+      "feature_groups": 1040,
+      "conflicting_groups": 170,
+      "rows_in_conflicting_groups": 3502,
+      "rows_in_conflicting_groups_share": 0.5083,
+      "multiclass_correct_at_best": 5037,
+      "multiclass_accuracy_ceiling": 0.731166,
+      "binary_correct_at_best": 6887,
+      "binary_accuracy_ceiling": 0.99971,
+      "per_class": {
+        "Analysis": {
+          "rows": 99,
+          "rows_in_conflicting_groups": 99,
+          "share": 1.0
+        },
+        "Backdoor": {
+          "rows": 4,
+          "rows_in_conflicting_groups": 4,
+          "share": 1.0
+        },
+        "DoS": {
+          "rows": 1621,
+          "rows_in_conflicting_groups": 1539,
+          "share": 0.9494
+        },
+        "Exploits": {
+          "rows": 1464,
+          "rows_in_conflicting_groups": 1457,
+          "share": 0.9952
+        },
+        "Fuzzers": {
+          "rows": 210,
+          "rows_in_conflicting_groups": 187,
+          "share": 0.8905
+        },
+        "Generic": {
+          "rows": 1359,
+          "rows_in_conflicting_groups": 4,
+          "share": 0.0029
+        },
+        "Normal": {
+          "rows": 1151,
+          "rows_in_conflicting_groups": 4,
+          "share": 0.0035
+        },
+        "Reconnaissance": {
+          "rows": 972,
+          "rows_in_conflicting_groups": 208,
+          "share": 0.214
+        },
+        "Shellcode": {
+          "rows": 9,
+          "rows_in_conflicting_groups": 0,
+          "share": 0.0
+        }
+      }
+    },
+    "test_rows_not_matching_train_fit": {
+      "rows": 75443,
+      "feature_groups": 52906,
+      "conflicting_groups": 405,
+      "rows_in_conflicting_groups": 5307,
+      "rows_in_conflicting_groups_share": 0.0703,
+      "multiclass_correct_at_best": 72027,
+      "multiclass_accuracy_ceiling": 0.954721,
+      "binary_correct_at_best": 75439,
+      "binary_accuracy_ceiling": 0.999947,
+      "per_class": {
+        "Analysis": {
+          "rows": 578,
+          "rows_in_conflicting_groups": 520,
+          "share": 0.8997
+        },
+        "Backdoor": {
+          "rows": 579,
+          "rows_in_conflicting_groups": 522,
+          "share": 0.9016
+        },
+        "DoS": {
+          "rows": 2468,
+          "rows_in_conflicting_groups": 1291,
+          "share": 0.5231
+        },
+        "Exploits": {
+          "rows": 9668,
+          "rows_in_conflicting_groups": 1733,
+          "share": 0.1793
+        },
+        "Fuzzers": {
+          "rows": 5852,
+          "rows_in_conflicting_groups": 1070,
+          "share": 0.1828
+        },
+        "Generic": {
+          "rows": 17512,
+          "rows_in_conflicting_groups": 27,
+          "share": 0.0015
+        },
+        "Normal": {
+          "rows": 35849,
+          "rows_in_conflicting_groups": 4,
+          "share": 0.0001
+        },
+        "Reconnaissance": {
+          "rows": 2524,
+          "rows_in_conflicting_groups": 138,
+          "share": 0.0547
+        },
+        "Shellcode": {
+          "rows": 369,
+          "rows_in_conflicting_groups": 1,
+          "share": 0.0027
+        },
+        "Worms": {
+          "rows": 44,
+          "rows_in_conflicting_groups": 1,
+          "share": 0.0227
+        }
+      }
+    },
+    "validation": {
+      "rows": 21534,
+      "feature_groups": 20208,
+      "conflicting_groups": 355,
+      "rows_in_conflicting_groups": 1681,
+      "rows_in_conflicting_groups_share": 0.0781,
+      "multiclass_correct_at_best": 20208,
+      "multiclass_accuracy_ceiling": 0.938423,
+      "binary_correct_at_best": 21487,
+      "binary_accuracy_ceiling": 0.997817,
+      "per_class": {
+        "Analysis": {
+          "rows": 314,
+          "rows_in_conflicting_groups": 239,
+          "share": 0.7611
+        },
+        "Backdoor": {
+          "rows": 307,
+          "rows_in_conflicting_groups": 221,
+          "share": 0.7199
+        },
+        "DoS": {
+          "rows": 761,
+          "rows_in_conflicting_groups": 267,
+          "share": 0.3509
+        },
+        "Exploits": {
+          "rows": 3964,
+          "rows_in_conflicting_groups": 281,
+          "share": 0.0709
+        },
+        "Fuzzers": {
+          "rows": 3224,
+          "rows_in_conflicting_groups": 306,
+          "share": 0.0949
+        },
+        "Generic": {
+          "rows": 843,
+          "rows_in_conflicting_groups": 61,
+          "share": 0.0724
+        },
+        "Normal": {
+          "rows": 10379,
+          "rows_in_conflicting_groups": 47,
+          "share": 0.0045
+        },
+        "Reconnaissance": {
+          "rows": 1498,
+          "rows_in_conflicting_groups": 254,
+          "share": 0.1696
+        },
+        "Shellcode": {
+          "rows": 218,
+          "rows_in_conflicting_groups": 1,
+          "share": 0.0046
+        },
+        "Worms": {
+          "rows": 26,
+          "rows_in_conflicting_groups": 4,
+          "share": 0.1538
+        }
+      }
+    },
+    "train_fit": {
+      "rows": 86206,
+      "feature_groups": 80832,
+      "conflicting_groups": 1417,
+      "rows_in_conflicting_groups": 6791,
+      "rows_in_conflicting_groups_share": 0.0788,
+      "multiclass_correct_at_best": 80832,
+      "multiclass_accuracy_ceiling": 0.937661,
+      "binary_correct_at_best": 86024,
+      "binary_accuracy_ceiling": 0.997889,
+      "per_class": {
+        "Analysis": {
+          "rows": 1280,
+          "rows_in_conflicting_groups": 962,
+          "share": 0.7516
+        },
+        "Backdoor": {
+          "rows": 1228,
+          "rows_in_conflicting_groups": 911,
+          "share": 0.7419
+        },
+        "DoS": {
+          "rows": 3045,
+          "rows_in_conflicting_groups": 1062,
+          "share": 0.3488
+        },
+        "Exploits": {
+          "rows": 15880,
+          "rows_in_conflicting_groups": 1146,
+          "share": 0.0722
+        },
+        "Fuzzers": {
+          "rows": 12926,
+          "rows_in_conflicting_groups": 1242,
+          "share": 0.0961
+        },
+        "Generic": {
+          "rows": 3338,
+          "rows_in_conflicting_groups": 216,
+          "share": 0.0647
+        },
+        "Normal": {
+          "rows": 41511,
+          "rows_in_conflicting_groups": 182,
+          "share": 0.0044
+        },
+        "Reconnaissance": {
+          "rows": 6024,
+          "rows_in_conflicting_groups": 1059,
+          "share": 0.1758
+        },
+        "Shellcode": {
+          "rows": 873,
+          "rows_in_conflicting_groups": 5,
+          "share": 0.0057
+        },
+        "Worms": {
+          "rows": 101,
+          "rows_in_conflicting_groups": 6,
+          "share": 0.0594
+        }
+      }
+    }
+  },
+  "is_ftp_login_observed_values": {
+    "training_partition": {
+      "0": 172774,
+      "1": 2545,
+      "2": 6,
+      "4": 16
+    },
+    "testing_partition": {
+      "0": 81654,
+      "1": 674,
+      "2": 4
+    }
+  },
+  "class_counts": {
+    "train_fit": {
+      "Normal": 41511,
+      "Exploits": 15880,
+      "Fuzzers": 12926,
+      "Reconnaissance": 6024,
+      "Generic": 3338,
+      "DoS": 3045,
+      "Analysis": 1280,
+      "Backdoor": 1228,
+      "Shellcode": 873,
+      "Worms": 101
+    },
+    "validation": {
+      "Normal": 10379,
+      "Exploits": 3964,
+      "Fuzzers": 3224,
+      "Reconnaissance": 1498,
+      "Generic": 843,
+      "DoS": 761,
+      "Analysis": 314,
+      "Backdoor": 307,
+      "Shellcode": 218,
+      "Worms": 26
+    },
+    "test": {
+      "Normal": 37000,
+      "Generic": 18871,
+      "Exploits": 11132,
+      "Fuzzers": 6062,
+      "DoS": 4089,
+      "Reconnaissance": 3496,
+      "Analysis": 677,
+      "Backdoor": 583,
+      "Shellcode": 378,
+      "Worms": 44
+    }
+  },
+  "outlier_share_train_fit": {
+    "sload": 0.1959,
+    "dmean": 0.1931,
+    "dbytes": 0.1898,
+    "rate": 0.1737,
+    "trans_depth": 0.1599,
+    "ct_flw_http_mthd": 0.1599,
+    "smean": 0.1428,
+    "spkts": 0.1381,
+    "djit": 0.1321,
+    "dload": 0.1307,
+    "dpkts": 0.1299,
+    "dloss": 0.1171,
+    "sbytes": 0.1166,
+    "ct_dst_sport_ltm": 0.1011,
+    "response_body_len": 0.1002,
+    "ct_src_ltm": 0.0964,
+    "ct_dst_ltm": 0.0919,
+    "ct_dst_src_ltm": 0.0852,
+    "ct_src_dport_ltm": 0.0811,
+    "dur": 0.0736,
+    "sloss": 0.0711,
+    "ct_srv_src": 0.0612,
+    "ct_srv_dst": 0.0563,
+    "sinpkt": 0.052,
+    "sjit": 0.0467,
+    "dinpkt": 0.0394,
+    "ct_state_ttl": 0.0195,
+    "is_ftp_login": 0.0175,
+    "ct_ftp_cmd": 0.0175,
+    "ackdat": 0.0157,
+    "synack": 0.0147,
+    "tcprtt": 0.0092,
+    "is_sm_ips_ports": 0.0051,
+    "sttl": 0.0,
+    "dttl": 0.0,
+    "swin": 0.0,
+    "dwin": 0.0
+  },
+  "official_row_counts_match": true
+}

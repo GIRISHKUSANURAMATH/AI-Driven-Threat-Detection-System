@@ -1,0 +1,14 @@
+# Backend runtime dependencies, pinned. Install into the project's .venv with the ML pins
+# as constraints so no ML package can be upgraded or downgraded:
+#   python -m pip install -r backend\requirements.txt -c ml\requirements.txt -c ml\requirements-dev.txt
+# Verified to resolve for Windows / CPython 3.11 using binary wheels only.
+fastapi==0.163.1
+starlette==1.10.0
+pydantic==2.14.3
+pydantic-settings==2.16.3
+uvicorn==0.54.0
+sqlalchemy==2.1.9
+alembic==1.20.1
+pyjwt==2.15.1
+pwdlib[argon2]==0.4.2
+python-multipart==0.0.34

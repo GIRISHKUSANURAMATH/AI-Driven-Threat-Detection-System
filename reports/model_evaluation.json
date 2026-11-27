@@ -1,0 +1,2695 @@
+{
+  "model_version": "20261112-095831-xgboost",
+  "data_source": "unsw-nb15",
+  "selected_model": "xgboost",
+  "test_evaluations": {
+    "distinct_rows_diagnostic": {
+      "name": "One row per distinct feature combination in the test partition",
+      "label": "DIAGNOSTIC SUBSET - one row per distinct feature combination in the test partition (the first occurrence, with its own label). Not a replacement benchmark: the primary result is the full published test partition.",
+      "result_key": "test_diagnostic_distinct_feature_rows",
+      "rows": 53946,
+      "rows_excluded": 28386,
+      "class_counts": {
+        "Analysis": 312,
+        "Backdoor": 70,
+        "DoS": 1315,
+        "Exploits": 7126,
+        "Fuzzers": 4394,
+        "Generic": 3640,
+        "Normal": 34200,
+        "Reconnaissance": 2469,
+        "Shellcode": 377,
+        "Worms": 43
+      },
+      "class_counts_excluded": {
+        "Analysis": 365,
+        "Backdoor": 513,
+        "DoS": 2774,
+        "Exploits": 4006,
+        "Fuzzers": 1668,
+        "Generic": 15231,
+        "Normal": 2800,
+        "Reconnaissance": 1027,
+        "Shellcode": 1,
+        "Worms": 1
+      },
+      "classes_absent": [],
+      "classes_with_few_rows": {},
+      "note": "Where feature-identical test rows carry different labels, the kept row has the label of the first occurrence in the file."
+    },
+    "label_conflict_ceilings": {
+      "definition": "A deterministic model gives feature-identical rows the same prediction. Where such rows carry different labels, at most the most frequent label in each feature group can be predicted correctly. The ceiling is that best case, summed over all groups, as a share of rows. It is an upper bound on accuracy for any model, not an expected score.",
+      "used_to_change_training_data": false,
+      "test": {
+        "rows": 82332,
+        "feature_groups": 53946,
+        "conflicting_groups": 575,
+        "rows_in_conflicting_groups": 8809,
+        "rows_in_conflicting_groups_share": 0.107,
+        "multiclass_correct_at_best": 77064,
+        "multiclass_accuracy_ceiling": 0.936015,
+        "binary_correct_at_best": 82326,
+        "binary_accuracy_ceiling": 0.999927,
+        "per_class": {
+          "Analysis": {
+            "rows": 677,
+            "rows_in_conflicting_groups": 619,
+            "share": 0.9143
+          },
+          "Backdoor": {
+            "rows": 583,
+            "rows_in_conflicting_groups": 526,
+            "share": 0.9022
+          },
+          "DoS": {
+            "rows": 4089,
+            "rows_in_conflicting_groups": 2830,
+            "share": 0.6921
+          },
+          "Exploits": {
+            "rows": 11132,
+            "rows_in_conflicting_groups": 3190,
+            "share": 0.2866
+          },
+          "Fuzzers": {
+            "rows": 6062,
+            "rows_in_conflicting_groups": 1257,
+            "share": 0.2074
+          },
+          "Generic": {
+            "rows": 18871,
+            "rows_in_conflicting_groups": 31,
+            "share": 0.0016
+          },
+          "Normal": {
+            "rows": 37000,
+            "rows_in_conflicting_groups": 8,
+            "share": 0.0002
+          },
+          "Reconnaissance": {
+            "rows": 3496,
+            "rows_in_conflicting_groups": 346,
+            "share": 0.099
+          },
+          "Shellcode": {
+            "rows": 378,
+            "rows_in_conflicting_groups": 1,
+            "share": 0.0026
+          },
+          "Worms": {
+            "rows": 44,
+            "rows_in_conflicting_groups": 1,
+            "share": 0.0227
+          }
+        }
+      },
+      "test_rows_matching_train_fit": {
+        "rows": 6889,
+        "feature_groups": 1040,
+        "conflicting_groups": 170,
+        "rows_in_conflicting_groups": 3502,
+        "rows_in_conflicting_groups_share": 0.5083,
+        "multiclass_correct_at_best": 5037,
+        "multiclass_accuracy_ceiling": 0.731166,
+        "binary_correct_at_best": 6887,
+        "binary_accuracy_ceiling": 0.99971,
+        "per_class": {
+          "Analysis": {
+            "rows": 99,
+            "rows_in_conflicting_groups": 99,
+            "share": 1.0
+          },
+          "Backdoor": {
+            "rows": 4,
+            "rows_in_conflicting_groups": 4,
+            "share": 1.0
+          },
+          "DoS": {
+            "rows": 1621,
+            "rows_in_conflicting_groups": 1539,
+            "share": 0.9494
+          },
+          "Exploits": {
+            "rows": 1464,
+            "rows_in_conflicting_groups": 1457,
+            "share": 0.9952
+          },
+          "Fuzzers": {
+            "rows": 210,
+            "rows_in_conflicting_groups": 187,
+            "share": 0.8905
+          },
+          "Generic": {
+            "rows": 1359,
+            "rows_in_conflicting_groups": 4,
+            "share": 0.0029
+          },
+          "Normal": {
+            "rows": 1151,
+            "rows_in_conflicting_groups": 4,
+            "share": 0.0035
+          },
+          "Reconnaissance": {
+            "rows": 972,
+            "rows_in_conflicting_groups": 208,
+            "share": 0.214
+          },
+          "Shellcode": {
+            "rows": 9,
+            "rows_in_conflicting_groups": 0,
+            "share": 0.0
+          }
+        }
+      },
+      "test_rows_not_matching_train_fit": {
+        "rows": 75443,
+        "feature_groups": 52906,
+        "conflicting_groups": 405,
+        "rows_in_conflicting_groups": 5307,
+        "rows_in_conflicting_groups_share": 0.0703,
+        "multiclass_correct_at_best": 72027,
+        "multiclass_accuracy_ceiling": 0.954721,
+        "binary_correct_at_best": 75439,
+        "binary_accuracy_ceiling": 0.999947,
+        "per_class": {
+          "Analysis": {
+            "rows": 578,
+            "rows_in_conflicting_groups": 520,
+            "share": 0.8997
+          },
+          "Backdoor": {
+            "rows": 579,
+            "rows_in_conflicting_groups": 522,
+            "share": 0.9016
+          },
+          "DoS": {
+            "rows": 2468,
+            "rows_in_conflicting_groups": 1291,
+            "share": 0.5231
+          },
+          "Exploits": {
+            "rows": 9668,
+            "rows_in_conflicting_groups": 1733,
+            "share": 0.1793
+          },
+          "Fuzzers": {
+            "rows": 5852,
+            "rows_in_conflicting_groups": 1070,
+            "share": 0.1828
+          },
+          "Generic": {
+            "rows": 17512,
+            "rows_in_conflicting_groups": 27,
+            "share": 0.0015
+          },
+          "Normal": {
+            "rows": 35849,
+            "rows_in_conflicting_groups": 4,
+            "share": 0.0001
+          },
+          "Reconnaissance": {
+            "rows": 2524,
+            "rows_in_conflicting_groups": 138,
+            "share": 0.0547
+          },
+          "Shellcode": {
+            "rows": 369,
+            "rows_in_conflicting_groups": 1,
+            "share": 0.0027
+          },
+          "Worms": {
+            "rows": 44,
+            "rows_in_conflicting_groups": 1,
+            "share": 0.0227
+          }
+        }
+      },
+      "validation": {
+        "rows": 21534,
+        "feature_groups": 20208,
+        "conflicting_groups": 355,
+        "rows_in_conflicting_groups": 1681,
+        "rows_in_conflicting_groups_share": 0.0781,
+        "multiclass_correct_at_best": 20208,
+        "multiclass_accuracy_ceiling": 0.938423,
+        "binary_correct_at_best": 21487,
+        "binary_accuracy_ceiling": 0.997817,
+        "per_class": {
+          "Analysis": {
+            "rows": 314,
+            "rows_in_conflicting_groups": 239,
+            "share": 0.7611
+          },
+          "Backdoor": {
+            "rows": 307,
+            "rows_in_conflicting_groups": 221,
+            "share": 0.7199
+          },
+          "DoS": {
+            "rows": 761,
+            "rows_in_conflicting_groups": 267,
+            "share": 0.3509
+          },
+          "Exploits": {
+            "rows": 3964,
+            "rows_in_conflicting_groups": 281,
+            "share": 0.0709
+          },
+          "Fuzzers": {
+            "rows": 3224,
+            "rows_in_conflicting_groups": 306,
+            "share": 0.0949
+          },
+          "Generic": {
+            "rows": 843,
+            "rows_in_conflicting_groups": 61,
+            "share": 0.0724
+          },
+          "Normal": {
+            "rows": 10379,
+            "rows_in_conflicting_groups": 47,
+            "share": 0.0045
+          },
+          "Reconnaissance": {
+            "rows": 1498,
+            "rows_in_conflicting_groups": 254,
+            "share": 0.1696
+          },
+          "Shellcode": {
+            "rows": 218,
+            "rows_in_conflicting_groups": 1,
+            "share": 0.0046
+          },
+          "Worms": {
+            "rows": 26,
+            "rows_in_conflicting_groups": 4,
+            "share": 0.1538
+          }
+        }
+      },
+      "train_fit": {
+        "rows": 86206,
+        "feature_groups": 80832,
+        "conflicting_groups": 1417,
+        "rows_in_conflicting_groups": 6791,
+        "rows_in_conflicting_groups_share": 0.0788,
+        "multiclass_correct_at_best": 80832,
+        "multiclass_accuracy_ceiling": 0.937661,
+        "binary_correct_at_best": 86024,
+        "binary_accuracy_ceiling": 0.997889,
+        "per_class": {
+          "Analysis": {
+            "rows": 1280,
+            "rows_in_conflicting_groups": 962,
+            "share": 0.7516
+          },
+          "Backdoor": {
+            "rows": 1228,
+            "rows_in_conflicting_groups": 911,
+            "share": 0.7419
+          },
+          "DoS": {
+            "rows": 3045,
+            "rows_in_conflicting_groups": 1062,
+            "share": 0.3488
+          },
+          "Exploits": {
+            "rows": 15880,
+            "rows_in_conflicting_groups": 1146,
+            "share": 0.0722
+          },
+          "Fuzzers": {
+            "rows": 12926,
+            "rows_in_conflicting_groups": 1242,
+            "share": 0.0961
+          },
+          "Generic": {
+            "rows": 3338,
+            "rows_in_conflicting_groups": 216,
+            "share": 0.0647
+          },
+          "Normal": {
+            "rows": 41511,
+            "rows_in_conflicting_groups": 182,
+            "share": 0.0044
+          },
+          "Reconnaissance": {
+            "rows": 6024,
+            "rows_in_conflicting_groups": 1059,
+            "share": 0.1758
+          },
+          "Shellcode": {
+            "rows": 873,
+            "rows_in_conflicting_groups": 5,
+            "share": 0.0057
+          },
+          "Worms": {
+            "rows": 101,
+            "rows_in_conflicting_groups": 6,
+            "share": 0.0594
+          }
+        }
+      }
+    },
+    "feature_identical_definition": "Two rows are feature-identical when every column in schema.MODEL_FEATURES (the model's inputs) is equal. The row id, the labels and the excluded columns ['stcpb', 'dtcpb'] are not compared, so feature-identical rows can still differ in the original CSV.",
+    "primary": {
+      "name": "Published test partition (all cleaned rows)",
+      "result_key": "test",
+      "rows": 82332,
+      "class_counts": {
+        "Analysis": 677,
+        "Backdoor": 583,
+        "DoS": 4089,
+        "Exploits": 11132,
+        "Fuzzers": 6062,
+        "Generic": 18871,
+        "Normal": 37000,
+        "Reconnaissance": 3496,
+        "Shellcode": 378,
+        "Worms": 44
+      }
+    },
+    "diagnostic": {
+      "name": "Test rows with no feature-identical row in train_fit",
+      "label": "DIAGNOSTIC SUBSET - test rows with no feature-identical row in train_fit. Not a replacement benchmark: the primary result is the full published test partition.",
+      "result_key": "test_diagnostic_no_train_fit_match",
+      "rows": 75443,
+      "rows_excluded": 6889,
+      "class_counts": {
+        "Analysis": 578,
+        "Backdoor": 579,
+        "DoS": 2468,
+        "Exploits": 9668,
+        "Fuzzers": 5852,
+        "Generic": 17512,
+        "Normal": 35849,
+        "Reconnaissance": 2524,
+        "Shellcode": 369,
+        "Worms": 44
+      },
+      "class_counts_excluded": {
+        "Analysis": 99,
+        "Backdoor": 4,
+        "DoS": 1621,
+        "Exploits": 1464,
+        "Fuzzers": 210,
+        "Generic": 1359,
+        "Normal": 1151,
+        "Reconnaissance": 972,
+        "Shellcode": 9,
+        "Worms": 0
+      },
+      "classes_absent": [],
+      "classes_with_few_rows": {}
+    },
+    "validation_overlap": {
+      "note": "Reported separately. Validation rows are never fitted on, so test rows matching only validation stay in the diagnostic subset.",
+      "shared_feature_groups": 263,
+      "validation_rows_matched": 323,
+      "test_rows_matched": 1653,
+      "test_rows_matched_share": 0.0201,
+      "test_rows_matched_in_validation_only": 1653
+    }
+  },
+  "candidates": {
+    "logistic_regression": {
+      "description": "Linear baseline; shows how much the tree models add.",
+      "training_seconds": 7.29,
+      "inference_ms_per_1000_flows": 3.412,
+      "tuned_attack_threshold": 0.742729,
+      "validation": {
+        "multiclass": {
+          "accuracy": 0.684267,
+          "balanced_accuracy": 0.615658,
+          "macro_precision": 0.465156,
+          "macro_recall": 0.615658,
+          "macro_f1": 0.459063,
+          "weighted_f1": 0.726744,
+          "per_class": {
+            "Analysis": {
+              "precision": 0.177344,
+              "recall": 0.60828,
+              "f1": 0.274623,
+              "support": 314
+            },
+            "Backdoor": {
+              "precision": 0.176687,
+              "recall": 0.469055,
+              "f1": 0.256684,
+              "support": 307
+            },
+            "DoS": {
+              "precision": 0.181946,
+              "recall": 0.169514,
+              "f1": 0.17551,
+              "support": 761
+            },
+            "Exploits": {
+              "precision": 0.860279,
+              "recall": 0.514127,
+              "f1": 0.643613,
+              "support": 3964
+            },
+            "Fuzzers": {
+              "precision": 0.55138,
+              "recall": 0.737283,
+              "f1": 0.630922,
+              "support": 3224
+            },
+            "Generic": {
+              "precision": 0.907357,
+              "recall": 0.790036,
+              "f1": 0.844642,
+              "support": 843
+            },
+            "Normal": {
+              "precision": 0.997464,
+              "recall": 0.795741,
+              "f1": 0.885256,
+              "support": 10379
+            },
+            "Reconnaissance": {
+              "precision": 0.590391,
+              "recall": 0.483979,
+              "f1": 0.531915,
+              "support": 1498
+            },
+            "Shellcode": {
+              "precision": 0.190234,
+              "recall": 0.857798,
+              "f1": 0.311407,
+              "support": 218
+            },
+            "Worms": {
+              "precision": 0.018482,
+              "recall": 0.730769,
+              "f1": 0.036053,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Analysis",
+              "Backdoor",
+              "DoS",
+              "Exploits",
+              "Fuzzers",
+              "Generic",
+              "Normal",
+              "Reconnaissance",
+              "Shellcode",
+              "Worms"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                191,
+                110,
+                8,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                110,
+                144,
+                16,
+                4,
+                2,
+                0,
+                0,
+                12,
+                9,
+                10
+              ],
+              [
+                143,
+                129,
+                129,
+                180,
+                46,
+                18,
+                6,
+                17,
+                57,
+                36
+              ],
+              [
+                221,
+                140,
+                450,
+                2038,
+                205,
+                38,
+                12,
+                100,
+                164,
+                596
+              ],
+              [
+                113,
+                128,
+                24,
+                33,
+                2377,
+                8,
+                3,
+                241,
+                218,
+                79
+              ],
+              [
+                34,
+                30,
+                27,
+                47,
+                6,
+                666,
+                0,
+                6,
+                16,
+                11
+              ],
+              [
+                150,
+                4,
+                41,
+                63,
+                1607,
+                2,
+                8259,
+                108,
+                133,
+                12
+              ],
+              [
+                112,
+                130,
+                14,
+                0,
+                56,
+                2,
+                0,
+                725,
+                196,
+                263
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                11,
+                0,
+                0,
+                18,
+                187,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                3,
+                19
+              ]
+            ]
+          }
+        },
+        "binary_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.900019,
+          "precision": 0.838727,
+          "recall": 0.999104,
+          "f1": 0.911918,
+          "false_positive_rate": 0.206475,
+          "false_negative_rate": 0.000896,
+          "roc_auc": 0.971423,
+          "pr_auc": 0.970148,
+          "confusion": {
+            "tn": 8236,
+            "fp": 2143,
+            "fn": 10,
+            "tp": 11145
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.742729,
+          "accuracy": 0.903455,
+          "precision": 0.856145,
+          "recall": 0.977947,
+          "f1": 0.913002,
+          "false_positive_rate": 0.176607,
+          "false_negative_rate": 0.022053,
+          "roc_auc": 0.971423,
+          "pr_auc": 0.970148,
+          "confusion": {
+            "tn": 8546,
+            "fp": 1833,
+            "fn": 246,
+            "tp": 10909
+          }
+        }
+      },
+      "test": {
+        "multiclass": {
+          "accuracy": 0.61303,
+          "balanced_accuracy": 0.563256,
+          "macro_precision": 0.387215,
+          "macro_recall": 0.563256,
+          "macro_f1": 0.348165,
+          "weighted_f1": 0.678639,
+          "per_class": {
+            "Analysis": {
+              "precision": 0.060665,
+              "recall": 0.732644,
+              "f1": 0.112052,
+              "support": 677
+            },
+            "Backdoor": {
+              "precision": 0.034941,
+              "recall": 0.171527,
+              "f1": 0.058055,
+              "support": 583
+            },
+            "DoS": {
+              "precision": 0.222494,
+              "recall": 0.089019,
+              "f1": 0.127162,
+              "support": 4089
+            },
+            "Exploits": {
+              "precision": 0.839177,
+              "recall": 0.432178,
+              "f1": 0.570531,
+              "support": 11132
+            },
+            "Fuzzers": {
+              "precision": 0.255246,
+              "recall": 0.597987,
+              "f1": 0.357777,
+              "support": 6062
+            },
+            "Generic": {
+              "precision": 0.99442,
+              "recall": 0.963277,
+              "f1": 0.978601,
+              "support": 18871
+            },
+            "Normal": {
+              "precision": 0.991483,
+              "recall": 0.572649,
+              "f1": 0.725989,
+              "support": 37000
+            },
+            "Reconnaissance": {
+              "precision": 0.384835,
+              "recall": 0.384725,
+              "f1": 0.38478,
+              "support": 3496
+            },
+            "Shellcode": {
+              "precision": 0.069002,
+              "recall": 0.87037,
+              "f1": 0.127866,
+              "support": 378
+            },
+            "Worms": {
+              "precision": 0.01989,
+              "recall": 0.818182,
+              "f1": 0.038835,
+              "support": 44
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Analysis",
+              "Backdoor",
+              "DoS",
+              "Exploits",
+              "Fuzzers",
+              "Generic",
+              "Normal",
+              "Reconnaissance",
+              "Shellcode",
+              "Worms"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                496,
+                122,
+                1,
+                0,
+                1,
+                0,
+                57,
+                0,
+                0,
+                0
+              ],
+              [
+                430,
+                100,
+                9,
+                8,
+                10,
+                0,
+                0,
+                14,
+                10,
+                2
+              ],
+              [
+                1789,
+                1066,
+                364,
+                422,
+                98,
+                27,
+                19,
+                63,
+                143,
+                98
+              ],
+              [
+                2143,
+                1090,
+                865,
+                4811,
+                423,
+                51,
+                89,
+                180,
+                495,
+                985
+              ],
+              [
+                1002,
+                235,
+                34,
+                45,
+                3625,
+                2,
+                12,
+                389,
+                602,
+                116
+              ],
+              [
+                22,
+                36,
+                87,
+                285,
+                92,
+                18178,
+                5,
+                19,
+                93,
+                54
+              ],
+              [
+                2127,
+                64,
+                255,
+                157,
+                9875,
+                12,
+                21188,
+                1450,
+                1751,
+                121
+              ],
+              [
+                167,
+                149,
+                20,
+                5,
+                66,
+                10,
+                0,
+                1345,
+                1339,
+                395
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                11,
+                0,
+                0,
+                34,
+                329,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                6,
+                36
+              ]
+            ]
+          }
+        },
+        "binary_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.805653,
+          "precision": 0.739824,
+          "recall": 0.997993,
+          "f1": 0.849732,
+          "false_positive_rate": 0.43,
+          "false_negative_rate": 0.002007,
+          "roc_auc": 0.957613,
+          "pr_auc": 0.965084,
+          "confusion": {
+            "tn": 21090,
+            "fp": 15910,
+            "fn": 91,
+            "tp": 45241
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.742729,
+          "accuracy": 0.813037,
+          "precision": 0.751423,
+          "recall": 0.986919,
+          "f1": 0.85322,
+          "false_positive_rate": 0.4,
+          "false_negative_rate": 0.013081,
+          "roc_auc": 0.957613,
+          "pr_auc": 0.965084,
+          "confusion": {
+            "tn": 22200,
+            "fp": 14800,
+            "fn": 593,
+            "tp": 44739
+          }
+        }
+      },
+      "test_diagnostic_no_train_fit_match": {
+        "label": "DIAGNOSTIC SUBSET - test rows with no feature-identical row in train_fit. Not a replacement benchmark: the primary result is the full published test partition.",
+        "rows": 75443,
+        "multiclass": {
+          "accuracy": 0.640669,
+          "macro_averaged_over_classes": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Normal",
+            "Reconnaissance",
+            "Shellcode",
+            "Worms"
+          ],
+          "macro_precision": 0.393304,
+          "macro_recall": 0.592438,
+          "macro_f1": 0.372778,
+          "weighted_f1": 0.703061,
+          "classes_absent": [],
+          "classes_with_few_rows": {},
+          "per_class": {
+            "Analysis": {
+              "precision": 0.073596,
+              "recall": 0.759516,
+              "f1": 0.134189,
+              "support": 578
+            },
+            "Backdoor": {
+              "precision": 0.061935,
+              "recall": 0.165803,
+              "f1": 0.090183,
+              "support": 579
+            },
+            "DoS": {
+              "precision": 0.217005,
+              "recall": 0.138574,
+              "f1": 0.169139,
+              "support": 2468
+            },
+            "Exploits": {
+              "precision": 0.839295,
+              "recall": 0.497518,
+              "f1": 0.624716,
+              "support": 9668
+            },
+            "Fuzzers": {
+              "precision": 0.258203,
+              "recall": 0.617225,
+              "f1": 0.364095,
+              "support": 5852
+            },
+            "Generic": {
+              "precision": 0.994156,
+              "recall": 0.961741,
+              "f1": 0.97768,
+              "support": 17512
+            },
+            "Normal": {
+              "precision": 0.991203,
+              "recall": 0.572066,
+              "f1": 0.725446,
+              "support": 35849
+            },
+            "Reconnaissance": {
+              "precision": 0.394011,
+              "recall": 0.526545,
+              "f1": 0.450738,
+              "support": 2524
+            },
+            "Shellcode": {
+              "precision": 0.083682,
+              "recall": 0.867209,
+              "f1": 0.152635,
+              "support": 369
+            },
+            "Worms": {
+              "precision": 0.019956,
+              "recall": 0.818182,
+              "f1": 0.038961,
+              "support": 44
+            }
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.742729,
+          "accuracy": 0.802182,
+          "precision": 0.731287,
+          "recall": 0.985023,
+          "f1": 0.839399,
+          "false_positive_rate": 0.39976,
+          "false_negative_rate": 0.014977,
+          "roc_auc": 0.953065,
+          "pr_auc": 0.957782,
+          "confusion": {
+            "tn": 21518,
+            "fp": 14331,
+            "fn": 593,
+            "tp": 39001
+          }
+        }
+      },
+      "test_diagnostic_distinct_feature_rows": {
+        "label": "DIAGNOSTIC SUBSET - one row per distinct feature combination in the test partition (the first occurrence, with its own label). Not a replacement benchmark: the primary result is the full published test partition.",
+        "rows": 53946,
+        "multiclass": {
+          "accuracy": 0.599414,
+          "macro_averaged_over_classes": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Normal",
+            "Reconnaissance",
+            "Shellcode",
+            "Worms"
+          ],
+          "macro_precision": 0.391464,
+          "macro_recall": 0.613782,
+          "macro_f1": 0.381204,
+          "weighted_f1": 0.67168,
+          "classes_absent": [],
+          "classes_with_few_rows": {},
+          "per_class": {
+            "Analysis": {
+              "precision": 0.091558,
+              "recall": 0.698718,
+              "f1": 0.161901,
+              "support": 312
+            },
+            "Backdoor": {
+              "precision": 0.068027,
+              "recall": 0.285714,
+              "f1": 0.10989,
+              "support": 70
+            },
+            "DoS": {
+              "precision": 0.210674,
+              "recall": 0.228137,
+              "f1": 0.219058,
+              "support": 1315
+            },
+            "Exploits": {
+              "precision": 0.814815,
+              "recall": 0.561886,
+              "f1": 0.665116,
+              "support": 7126
+            },
+            "Fuzzers": {
+              "precision": 0.251309,
+              "recall": 0.742604,
+              "f1": 0.375532,
+              "support": 4394
+            },
+            "Generic": {
+              "precision": 0.970855,
+              "recall": 0.823626,
+              "f1": 0.891201,
+              "support": 3640
+            },
+            "Normal": {
+              "precision": 0.991907,
+              "recall": 0.580556,
+              "f1": 0.732427,
+              "support": 34200
+            },
+            "Reconnaissance": {
+              "precision": 0.411066,
+              "recall": 0.532604,
+              "f1": 0.464008,
+              "support": 2469
+            },
+            "Shellcode": {
+              "precision": 0.084667,
+              "recall": 0.870027,
+              "f1": 0.154317,
+              "support": 377
+            },
+            "Worms": {
+              "precision": 0.019763,
+              "recall": 0.813953,
+              "f1": 0.038589,
+              "support": 43
+            }
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.742729,
+          "accuracy": 0.741779,
+          "precision": 0.589274,
+          "recall": 0.972096,
+          "f1": 0.733754,
+          "false_positive_rate": 0.391199,
+          "false_negative_rate": 0.027904,
+          "roc_auc": 0.91968,
+          "pr_auc": 0.869871,
+          "confusion": {
+            "tn": 20821,
+            "fp": 13379,
+            "fn": 551,
+            "tp": 19195
+          }
+        }
+      }
+    },
+    "random_forest": {
+      "description": "Bagged trees; robust default for tabular flow features.",
+      "training_seconds": 6.76,
+      "inference_ms_per_1000_flows": 9.102,
+      "tuned_attack_threshold": 0.608032,
+      "validation": {
+        "multiclass": {
+          "accuracy": 0.821584,
+          "balanced_accuracy": 0.678705,
+          "macro_precision": 0.655748,
+          "macro_recall": 0.678705,
+          "macro_f1": 0.636891,
+          "weighted_f1": 0.831724,
+          "per_class": {
+            "Analysis": {
+              "precision": 0.19337,
+              "recall": 0.44586,
+              "f1": 0.26975,
+              "support": 314
+            },
+            "Backdoor": {
+              "precision": 0.217672,
+              "recall": 0.65798,
+              "f1": 0.327126,
+              "support": 307
+            },
+            "DoS": {
+              "precision": 0.664093,
+              "recall": 0.226018,
+              "f1": 0.337255,
+              "support": 761
+            },
+            "Exploits": {
+              "precision": 0.843598,
+              "recall": 0.832745,
+              "f1": 0.838136,
+              "support": 3964
+            },
+            "Fuzzers": {
+              "precision": 0.696021,
+              "recall": 0.813896,
+              "f1": 0.750357,
+              "support": 3224
+            },
+            "Generic": {
+              "precision": 0.97454,
+              "recall": 0.817319,
+              "f1": 0.889032,
+              "support": 843
+            },
+            "Normal": {
+              "precision": 0.966276,
+              "recall": 0.88891,
+              "f1": 0.92598,
+              "support": 10379
+            },
+            "Reconnaissance": {
+              "precision": 0.848083,
+              "recall": 0.76769,
+              "f1": 0.805886,
+              "support": 1498
+            },
+            "Shellcode": {
+              "precision": 0.570492,
+              "recall": 0.798165,
+              "f1": 0.665392,
+              "support": 218
+            },
+            "Worms": {
+              "precision": 0.583333,
+              "recall": 0.538462,
+              "f1": 0.56,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Analysis",
+              "Backdoor",
+              "DoS",
+              "Exploits",
+              "Fuzzers",
+              "Generic",
+              "Normal",
+              "Reconnaissance",
+              "Shellcode",
+              "Worms"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                140,
+                126,
+                4,
+                14,
+                1,
+                0,
+                29,
+                0,
+                0,
+                0
+              ],
+              [
+                87,
+                202,
+                0,
+                7,
+                3,
+                0,
+                0,
+                2,
+                5,
+                1
+              ],
+              [
+                109,
+                140,
+                172,
+                276,
+                22,
+                3,
+                3,
+                8,
+                27,
+                1
+              ],
+              [
+                117,
+                145,
+                51,
+                3301,
+                91,
+                9,
+                19,
+                169,
+                55,
+                7
+              ],
+              [
+                108,
+                140,
+                3,
+                44,
+                2624,
+                5,
+                269,
+                4,
+                27,
+                0
+              ],
+              [
+                23,
+                33,
+                20,
+                67,
+                7,
+                689,
+                1,
+                0,
+                3,
+                0
+              ],
+              [
+                33,
+                1,
+                4,
+                94,
+                992,
+                1,
+                9226,
+                16,
+                12,
+                0
+              ],
+              [
+                107,
+                141,
+                2,
+                93,
+                2,
+                0,
+                1,
+                1150,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2,
+                9,
+                27,
+                0,
+                0,
+                6,
+                174,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                8,
+                1,
+                0,
+                0,
+                1,
+                1,
+                14
+              ]
+            ]
+          }
+        },
+        "binary_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.92881,
+          "precision": 0.895381,
+          "recall": 0.976692,
+          "f1": 0.934271,
+          "false_positive_rate": 0.122652,
+          "false_negative_rate": 0.023308,
+          "roc_auc": 0.986202,
+          "pr_auc": 0.986606,
+          "confusion": {
+            "tn": 9106,
+            "fp": 1273,
+            "fn": 260,
+            "tp": 10895
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.608032,
+          "accuracy": 0.93429,
+          "precision": 0.923699,
+          "recall": 0.951771,
+          "f1": 0.937525,
+          "false_positive_rate": 0.084498,
+          "false_negative_rate": 0.048229,
+          "roc_auc": 0.986202,
+          "pr_auc": 0.986606,
+          "confusion": {
+            "tn": 9502,
+            "fp": 877,
+            "fn": 538,
+            "tp": 10617
+          }
+        }
+      },
+      "test": {
+        "multiclass": {
+          "accuracy": 0.717595,
+          "balanced_accuracy": 0.601546,
+          "macro_precision": 0.554646,
+          "macro_recall": 0.601546,
+          "macro_f1": 0.507244,
+          "weighted_f1": 0.761295,
+          "per_class": {
+            "Analysis": {
+              "precision": 0.059756,
+              "recall": 0.267356,
+              "f1": 0.097679,
+              "support": 677
+            },
+            "Backdoor": {
+              "precision": 0.051032,
+              "recall": 0.530017,
+              "f1": 0.0931,
+              "support": 583
+            },
+            "DoS": {
+              "precision": 0.584379,
+              "recall": 0.10247,
+              "f1": 0.174365,
+              "support": 4089
+            },
+            "Exploits": {
+              "precision": 0.758171,
+              "recall": 0.648042,
+              "f1": 0.698794,
+              "support": 11132
+            },
+            "Fuzzers": {
+              "precision": 0.273325,
+              "recall": 0.631145,
+              "f1": 0.381456,
+              "support": 6062
+            },
+            "Generic": {
+              "precision": 0.998146,
+              "recall": 0.969742,
+              "f1": 0.983739,
+              "support": 18871
+            },
+            "Normal": {
+              "precision": 0.978883,
+              "recall": 0.692838,
+              "f1": 0.811388,
+              "support": 37000
+            },
+            "Reconnaissance": {
+              "precision": 0.902747,
+              "recall": 0.817792,
+              "f1": 0.858172,
+              "support": 3496
+            },
+            "Shellcode": {
+              "precision": 0.243056,
+              "recall": 0.833333,
+              "f1": 0.376344,
+              "support": 378
+            },
+            "Worms": {
+              "precision": 0.69697,
+              "recall": 0.522727,
+              "f1": 0.597403,
+              "support": 44
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Analysis",
+              "Backdoor",
+              "DoS",
+              "Exploits",
+              "Fuzzers",
+              "Generic",
+              "Normal",
+              "Reconnaissance",
+              "Shellcode",
+              "Worms"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                181,
+                357,
+                3,
+                57,
+                75,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                169,
+                309,
+                3,
+                11,
+                81,
+                0,
+                4,
+                0,
+                6,
+                0
+              ],
+              [
+                612,
+                2143,
+                419,
+                639,
+                144,
+                12,
+                22,
+                27,
+                69,
+                2
+              ],
+              [
+                735,
+                2231,
+                127,
+                7214,
+                318,
+                12,
+                58,
+                247,
+                185,
+                5
+              ],
+              [
+                370,
+                714,
+                24,
+                325,
+                3826,
+                4,
+                455,
+                13,
+                331,
+                0
+              ],
+              [
+                16,
+                27,
+                64,
+                370,
+                60,
+                18300,
+                3,
+                1,
+                28,
+                2
+              ],
+              [
+                889,
+                7,
+                51,
+                692,
+                9425,
+                6,
+                25635,
+                16,
+                278,
+                1
+              ],
+              [
+                57,
+                266,
+                22,
+                173,
+                31,
+                0,
+                5,
+                2859,
+                83,
+                0
+              ],
+              [
+                0,
+                1,
+                3,
+                17,
+                36,
+                0,
+                2,
+                4,
+                315,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                17,
+                2,
+                0,
+                0,
+                0,
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        "binary_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.845394,
+          "precision": 0.784549,
+          "recall": 0.991485,
+          "f1": 0.875961,
+          "false_positive_rate": 0.333595,
+          "false_negative_rate": 0.008515,
+          "roc_auc": 0.981792,
+          "pr_auc": 0.986318,
+          "confusion": {
+            "tn": 24657,
+            "fp": 12343,
+            "fn": 386,
+            "tp": 44946
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.608032,
+          "accuracy": 0.873791,
+          "precision": 0.822578,
+          "recall": 0.982749,
+          "f1": 0.895558,
+          "false_positive_rate": 0.259703,
+          "false_negative_rate": 0.017251,
+          "roc_auc": 0.981792,
+          "pr_auc": 0.986318,
+          "confusion": {
+            "tn": 27391,
+            "fp": 9609,
+            "fn": 782,
+            "tp": 44550
+          }
+        }
+      },
+      "test_diagnostic_no_train_fit_match": {
+        "label": "DIAGNOSTIC SUBSET - test rows with no feature-identical row in train_fit. Not a replacement benchmark: the primary result is the full published test partition.",
+        "rows": 75443,
+        "multiclass": {
+          "accuracy": 0.74541,
+          "macro_averaged_over_classes": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Normal",
+            "Reconnaissance",
+            "Shellcode",
+            "Worms"
+          ],
+          "macro_precision": 0.560628,
+          "macro_recall": 0.624389,
+          "macro_f1": 0.531709,
+          "weighted_f1": 0.782788,
+          "classes_absent": [],
+          "classes_with_few_rows": {},
+          "per_class": {
+            "Analysis": {
+              "precision": 0.072299,
+              "recall": 0.297578,
+              "f1": 0.116334,
+              "support": 578
+            },
+            "Backdoor": {
+              "precision": 0.099007,
+              "recall": 0.533679,
+              "f1": 0.167027,
+              "support": 579
+            },
+            "DoS": {
+              "precision": 0.584507,
+              "recall": 0.168152,
+              "f1": 0.261171,
+              "support": 2468
+            },
+            "Exploits": {
+              "precision": 0.758439,
+              "recall": 0.745966,
+              "f1": 0.752151,
+              "support": 9668
+            },
+            "Fuzzers": {
+              "precision": 0.281185,
+              "recall": 0.651743,
+              "f1": 0.392872,
+              "support": 5852
+            },
+            "Generic": {
+              "precision": 0.998058,
+              "recall": 0.968707,
+              "f1": 0.983164,
+              "support": 17512
+            },
+            "Normal": {
+              "precision": 0.978755,
+              "recall": 0.69525,
+              "f1": 0.812995,
+              "support": 35849
+            },
+            "Reconnaissance": {
+              "precision": 0.873386,
+              "recall": 0.830824,
+              "f1": 0.851574,
+              "support": 2524
+            },
+            "Shellcode": {
+              "precision": 0.241897,
+              "recall": 0.829268,
+              "f1": 0.374541,
+              "support": 369
+            },
+            "Worms": {
+              "precision": 0.71875,
+              "recall": 0.522727,
+              "f1": 0.605263,
+              "support": 44
+            }
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.608032,
+          "accuracy": 0.86798,
+          "precision": 0.80861,
+          "recall": 0.980527,
+          "f1": 0.886309,
+          "false_positive_rate": 0.256325,
+          "false_negative_rate": 0.019473,
+          "roc_auc": 0.979745,
+          "pr_auc": 0.983171,
+          "confusion": {
+            "tn": 26660,
+            "fp": 9189,
+            "fn": 771,
+            "tp": 38823
+          }
+        }
+      },
+      "test_diagnostic_distinct_feature_rows": {
+        "label": "DIAGNOSTIC SUBSET - one row per distinct feature combination in the test partition (the first occurrence, with its own label). Not a replacement benchmark: the primary result is the full published test partition.",
+        "rows": 53946,
+        "multiclass": {
+          "accuracy": 0.736959,
+          "macro_averaged_over_classes": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Normal",
+            "Reconnaissance",
+            "Shellcode",
+            "Worms"
+          ],
+          "macro_precision": 0.559959,
+          "macro_recall": 0.663073,
+          "macro_f1": 0.551254,
+          "weighted_f1": 0.774182,
+          "classes_absent": [],
+          "classes_with_few_rows": {},
+          "per_class": {
+            "Analysis": {
+              "precision": 0.101235,
+              "recall": 0.262821,
+              "f1": 0.146168,
+              "support": 312
+            },
+            "Backdoor": {
+              "precision": 0.106729,
+              "recall": 0.657143,
+              "f1": 0.183633,
+              "support": 70
+            },
+            "DoS": {
+              "precision": 0.6,
+              "recall": 0.305703,
+              "f1": 0.405038,
+              "support": 1315
+            },
+            "Exploits": {
+              "precision": 0.736996,
+              "recall": 0.886753,
+              "f1": 0.804968,
+              "support": 7126
+            },
+            "Fuzzers": {
+              "precision": 0.272151,
+              "recall": 0.752162,
+              "f1": 0.399686,
+              "support": 4394
+            },
+            "Generic": {
+              "precision": 0.990434,
+              "recall": 0.853297,
+              "f1": 0.916765,
+              "support": 3640
+            },
+            "Normal": {
+              "precision": 0.983339,
+              "recall": 0.702398,
+              "f1": 0.819458,
+              "support": 34200
+            },
+            "Reconnaissance": {
+              "precision": 0.875512,
+              "recall": 0.865938,
+              "f1": 0.870698,
+              "support": 2469
+            },
+            "Shellcode": {
+              "precision": 0.245696,
+              "recall": 0.832891,
+              "f1": 0.379456,
+              "support": 377
+            },
+            "Worms": {
+              "precision": 0.6875,
+              "recall": 0.511628,
+              "f1": 0.586667,
+              "support": 43
+            }
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.608032,
+          "accuracy": 0.828421,
+          "precision": 0.689091,
+          "recall": 0.967994,
+          "f1": 0.805071,
+          "false_positive_rate": 0.252164,
+          "false_negative_rate": 0.032006,
+          "roc_auc": 0.967594,
+          "pr_auc": 0.952169,
+          "confusion": {
+            "tn": 25576,
+            "fp": 8624,
+            "fn": 632,
+            "tp": 19114
+          }
+        }
+      }
+    },
+    "xgboost": {
+      "description": "Gradient-boosted trees with early stopping on the validation split.",
+      "training_seconds": 30.85,
+      "inference_ms_per_1000_flows": 22.195,
+      "tuned_attack_threshold": 0.595483,
+      "validation": {
+        "multiclass": {
+          "accuracy": 0.827947,
+          "balanced_accuracy": 0.683655,
+          "macro_precision": 0.658478,
+          "macro_recall": 0.683655,
+          "macro_f1": 0.646727,
+          "weighted_f1": 0.838763,
+          "per_class": {
+            "Analysis": {
+              "precision": 0.193296,
+              "recall": 0.550955,
+              "f1": 0.286187,
+              "support": 314
+            },
+            "Backdoor": {
+              "precision": 0.232782,
+              "recall": 0.550489,
+              "f1": 0.327202,
+              "support": 307
+            },
+            "DoS": {
+              "precision": 0.603989,
+              "recall": 0.278581,
+              "f1": 0.381295,
+              "support": 761
+            },
+            "Exploits": {
+              "precision": 0.851957,
+              "recall": 0.834763,
+              "f1": 0.843272,
+              "support": 3964
+            },
+            "Fuzzers": {
+              "precision": 0.711399,
+              "recall": 0.818859,
+              "f1": 0.761355,
+              "support": 3224
+            },
+            "Generic": {
+              "precision": 0.962162,
+              "recall": 0.844603,
+              "f1": 0.899558,
+              "support": 843
+            },
+            "Normal": {
+              "precision": 0.967456,
+              "recall": 0.893631,
+              "f1": 0.929079,
+              "support": 10379
+            },
+            "Reconnaissance": {
+              "precision": 0.861446,
+              "recall": 0.763685,
+              "f1": 0.809625,
+              "support": 1498
+            },
+            "Shellcode": {
+              "precision": 0.628866,
+              "recall": 0.83945,
+              "f1": 0.719057,
+              "support": 218
+            },
+            "Worms": {
+              "precision": 0.571429,
+              "recall": 0.461538,
+              "f1": 0.510638,
+              "support": 26
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Analysis",
+              "Backdoor",
+              "DoS",
+              "Exploits",
+              "Fuzzers",
+              "Generic",
+              "Normal",
+              "Reconnaissance",
+              "Shellcode",
+              "Worms"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                173,
+                96,
+                5,
+                14,
+                2,
+                0,
+                24,
+                0,
+                0,
+                0
+              ],
+              [
+                107,
+                169,
+                7,
+                13,
+                5,
+                0,
+                0,
+                1,
+                4,
+                1
+              ],
+              [
+                134,
+                105,
+                212,
+                251,
+                20,
+                5,
+                4,
+                8,
+                22,
+                0
+              ],
+              [
+                144,
+                107,
+                83,
+                3309,
+                66,
+                15,
+                26,
+                164,
+                43,
+                7
+              ],
+              [
+                134,
+                107,
+                10,
+                45,
+                2640,
+                5,
+                255,
+                1,
+                27,
+                0
+              ],
+              [
+                24,
+                33,
+                13,
+                51,
+                4,
+                712,
+                2,
+                0,
+                4,
+                0
+              ],
+              [
+                46,
+                1,
+                6,
+                80,
+                955,
+                1,
+                9275,
+                9,
+                6,
+                0
+              ],
+              [
+                133,
+                108,
+                7,
+                99,
+                3,
+                0,
+                1,
+                1144,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                8,
+                12,
+                15,
+                0,
+                0,
+                0,
+                183,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                10,
+                1,
+                2,
+                0,
+                1,
+                0,
+                12
+              ]
+            ]
+          }
+        },
+        "binary_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.93285,
+          "precision": 0.903298,
+          "recall": 0.97472,
+          "f1": 0.937651,
+          "false_positive_rate": 0.11215,
+          "false_negative_rate": 0.02528,
+          "roc_auc": 0.987917,
+          "pr_auc": 0.988467,
+          "confusion": {
+            "tn": 9215,
+            "fp": 1164,
+            "fn": 282,
+            "tp": 10873
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.595483,
+          "accuracy": 0.93768,
+          "precision": 0.923157,
+          "recall": 0.95957,
+          "f1": 0.941011,
+          "false_positive_rate": 0.085846,
+          "false_negative_rate": 0.04043,
+          "roc_auc": 0.987917,
+          "pr_auc": 0.988467,
+          "confusion": {
+            "tn": 9488,
+            "fp": 891,
+            "fn": 451,
+            "tp": 10704
+          }
+        }
+      },
+      "test": {
+        "multiclass": {
+          "accuracy": 0.718797,
+          "balanced_accuracy": 0.628832,
+          "macro_precision": 0.551414,
+          "macro_recall": 0.628832,
+          "macro_f1": 0.52624,
+          "weighted_f1": 0.763809,
+          "per_class": {
+            "Analysis": {
+              "precision": 0.055998,
+              "recall": 0.353028,
+              "f1": 0.096663,
+              "support": 677
+            },
+            "Backdoor": {
+              "precision": 0.058247,
+              "recall": 0.540309,
+              "f1": 0.105158,
+              "support": 583
+            },
+            "DoS": {
+              "precision": 0.530482,
+              "recall": 0.142578,
+              "f1": 0.224749,
+              "support": 4089
+            },
+            "Exploits": {
+              "precision": 0.77686,
+              "recall": 0.650198,
+              "f1": 0.707907,
+              "support": 11132
+            },
+            "Fuzzers": {
+              "precision": 0.281533,
+              "recall": 0.62999,
+              "f1": 0.389158,
+              "support": 6062
+            },
+            "Generic": {
+              "precision": 0.995614,
+              "recall": 0.974405,
+              "f1": 0.984896,
+              "support": 18871
+            },
+            "Normal": {
+              "precision": 0.975308,
+              "recall": 0.685351,
+              "f1": 0.805016,
+              "support": 37000
+            },
+            "Reconnaissance": {
+              "precision": 0.907483,
+              "recall": 0.822082,
+              "f1": 0.862674,
+              "support": 3496
+            },
+            "Shellcode": {
+              "precision": 0.341709,
+              "recall": 0.899471,
+              "f1": 0.495266,
+              "support": 378
+            },
+            "Worms": {
+              "precision": 0.590909,
+              "recall": 0.590909,
+              "f1": 0.590909,
+              "support": 44
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Analysis",
+              "Backdoor",
+              "DoS",
+              "Exploits",
+              "Fuzzers",
+              "Generic",
+              "Normal",
+              "Reconnaissance",
+              "Shellcode",
+              "Worms"
+            ],
+            "rows_true_cols_predicted": [
+              [
+                239,
+                361,
+                17,
+                30,
+                2,
+                0,
+                26,
+                2,
+                0,
+                0
+              ],
+              [
+                222,
+                315,
+                22,
+                12,
+                4,
+                0,
+                1,
+                2,
+                5,
+                0
+              ],
+              [
+                912,
+                1852,
+                583,
+                558,
+                67,
+                21,
+                27,
+                24,
+                45,
+                0
+              ],
+              [
+                1056,
+                1950,
+                260,
+                7238,
+                139,
+                31,
+                73,
+                249,
+                128,
+                8
+              ],
+              [
+                501,
+                687,
+                62,
+                238,
+                3819,
+                16,
+                499,
+                8,
+                232,
+                0
+              ],
+              [
+                17,
+                22,
+                57,
+                324,
+                31,
+                18388,
+                6,
+                0,
+                22,
+                4
+              ],
+              [
+                1230,
+                3,
+                74,
+                668,
+                9473,
+                7,
+                25358,
+                6,
+                178,
+                3
+              ],
+              [
+                91,
+                218,
+                19,
+                221,
+                13,
+                5,
+                7,
+                2874,
+                45,
+                3
+              ],
+              [
+                0,
+                0,
+                4,
+                12,
+                16,
+                1,
+                3,
+                2,
+                340,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                16,
+                1,
+                0,
+                0,
+                0,
+                0,
+                26
+              ]
+            ]
+          }
+        },
+        "binary_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.847119,
+          "precision": 0.787737,
+          "recall": 0.988772,
+          "f1": 0.876879,
+          "false_positive_rate": 0.326432,
+          "false_negative_rate": 0.011228,
+          "roc_auc": 0.981703,
+          "pr_auc": 0.986749,
+          "confusion": {
+            "tn": 24922,
+            "fp": 12078,
+            "fn": 509,
+            "tp": 44823
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.595483,
+          "accuracy": 0.864269,
+          "precision": 0.811942,
+          "recall": 0.98061,
+          "f1": 0.88834,
+          "false_positive_rate": 0.27827,
+          "false_negative_rate": 0.01939,
+          "roc_auc": 0.981703,
+          "pr_auc": 0.986749,
+          "confusion": {
+            "tn": 26704,
+            "fp": 10296,
+            "fn": 879,
+            "tp": 44453
+          }
+        }
+      },
+      "test_diagnostic_no_train_fit_match": {
+        "label": "DIAGNOSTIC SUBSET - test rows with no feature-identical row in train_fit. Not a replacement benchmark: the primary result is the full published test partition.",
+        "rows": 75443,
+        "multiclass": {
+          "accuracy": 0.746643,
+          "macro_averaged_over_classes": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Normal",
+            "Reconnaissance",
+            "Shellcode",
+            "Worms"
+          ],
+          "macro_precision": 0.55687,
+          "macro_recall": 0.655248,
+          "macro_f1": 0.552698,
+          "weighted_f1": 0.78495,
+          "classes_absent": [],
+          "classes_with_few_rows": {},
+          "per_class": {
+            "Analysis": {
+              "precision": 0.070876,
+              "recall": 0.396194,
+              "f1": 0.120242,
+              "support": 578
+            },
+            "Backdoor": {
+              "precision": 0.108703,
+              "recall": 0.537133,
+              "f1": 0.180814,
+              "support": 579
+            },
+            "DoS": {
+              "precision": 0.528767,
+              "recall": 0.234603,
+              "f1": 0.325007,
+              "support": 2468
+            },
+            "Exploits": {
+              "precision": 0.777396,
+              "recall": 0.748448,
+              "f1": 0.762648,
+              "support": 9668
+            },
+            "Fuzzers": {
+              "precision": 0.290256,
+              "recall": 0.650547,
+              "f1": 0.401413,
+              "support": 5852
+            },
+            "Generic": {
+              "precision": 0.995272,
+              "recall": 0.973732,
+              "f1": 0.984384,
+              "support": 17512
+            },
+            "Normal": {
+              "precision": 0.975076,
+              "recall": 0.687523,
+              "f1": 0.806433,
+              "support": 35849
+            },
+            "Reconnaissance": {
+              "precision": 0.87995,
+              "recall": 0.836371,
+              "f1": 0.857607,
+              "support": 2524
+            },
+            "Shellcode": {
+              "precision": 0.337755,
+              "recall": 0.897019,
+              "f1": 0.490734,
+              "support": 369
+            },
+            "Worms": {
+              "precision": 0.604651,
+              "recall": 0.590909,
+              "f1": 0.597701,
+              "support": 44
+            }
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.595483,
+          "accuracy": 0.857588,
+          "precision": 0.796786,
+          "recall": 0.978103,
+          "f1": 0.878183,
+          "false_positive_rate": 0.275517,
+          "false_negative_rate": 0.021897,
+          "roc_auc": 0.97927,
+          "pr_auc": 0.983464,
+          "confusion": {
+            "tn": 25972,
+            "fp": 9877,
+            "fn": 867,
+            "tp": 38727
+          }
+        }
+      },
+      "test_diagnostic_distinct_feature_rows": {
+        "label": "DIAGNOSTIC SUBSET - one row per distinct feature combination in the test partition (the first occurrence, with its own label). Not a replacement benchmark: the primary result is the full published test partition.",
+        "rows": 53946,
+        "multiclass": {
+          "accuracy": 0.739517,
+          "macro_averaged_over_classes": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Normal",
+            "Reconnaissance",
+            "Shellcode",
+            "Worms"
+          ],
+          "macro_precision": 0.565716,
+          "macro_recall": 0.698595,
+          "macro_f1": 0.57733,
+          "weighted_f1": 0.776209,
+          "classes_absent": [],
+          "classes_with_few_rows": {},
+          "per_class": {
+            "Analysis": {
+              "precision": 0.086379,
+              "recall": 0.333333,
+              "f1": 0.137203,
+              "support": 312
+            },
+            "Backdoor": {
+              "precision": 0.117493,
+              "recall": 0.642857,
+              "f1": 0.198675,
+              "support": 70
+            },
+            "DoS": {
+              "precision": 0.592,
+              "recall": 0.393916,
+              "f1": 0.473059,
+              "support": 1315
+            },
+            "Exploits": {
+              "precision": 0.757445,
+              "recall": 0.888717,
+              "f1": 0.817847,
+              "support": 7126
+            },
+            "Fuzzers": {
+              "precision": 0.28225,
+              "recall": 0.778789,
+              "f1": 0.414336,
+              "support": 4394
+            },
+            "Generic": {
+              "precision": 0.980645,
+              "recall": 0.876923,
+              "f1": 0.925888,
+              "support": 3640
+            },
+            "Normal": {
+              "precision": 0.978583,
+              "recall": 0.694737,
+              "f1": 0.812585,
+              "support": 34200
+            },
+            "Reconnaissance": {
+              "precision": 0.886831,
+              "recall": 0.872823,
+              "f1": 0.879771,
+              "support": 2469
+            },
+            "Shellcode": {
+              "precision": 0.34139,
+              "recall": 0.899204,
+              "f1": 0.494891,
+              "support": 377
+            },
+            "Worms": {
+              "precision": 0.634146,
+              "recall": 0.604651,
+              "f1": 0.619048,
+              "support": 43
+            }
+          }
+        },
+        "binary_at_tuned_threshold": {
+          "threshold": 0.595483,
+          "accuracy": 0.815556,
+          "precision": 0.673491,
+          "recall": 0.962929,
+          "f1": 0.792613,
+          "false_positive_rate": 0.269532,
+          "false_negative_rate": 0.037071,
+          "roc_auc": 0.964085,
+          "pr_auc": 0.949043,
+          "confusion": {
+            "tn": 24982,
+            "fp": 9218,
+            "fn": 732,
+            "tp": 19014
+          }
+        }
+      },
+      "boosting_rounds_used": 248
+    }
+  },
+  "anomaly_detector": {
+    "description": "Isolation Forest fitted on benign training flows only (no attack labels).",
+    "training_seconds": 0.34,
+    "threshold_percentile": 95.0,
+    "validation": {
+      "threshold": 95.0,
+      "accuracy": 0.575834,
+      "precision": 0.830337,
+      "recall": 0.227701,
+      "f1": 0.357394,
+      "false_positive_rate": 0.050005,
+      "false_negative_rate": 0.772299,
+      "roc_auc": 0.806809,
+      "pr_auc": 0.771626,
+      "confusion": {
+        "tn": 9860,
+        "fp": 519,
+        "fn": 8615,
+        "tp": 2540
+      },
+      "rows": 21534,
+      "flagged_share_by_class": {
+        "Analysis": 0.643312,
+        "Backdoor": 0.638436,
+        "DoS": 0.324573,
+        "Exploits": 0.121342,
+        "Fuzzers": 0.149194,
+        "Generic": 0.85172,
+        "Normal": 0.050005,
+        "Reconnaissance": 0.135514,
+        "Shellcode": 0.027523,
+        "Worms": 0.230769
+      }
+    },
+    "test": {
+      "threshold": 95.0,
+      "accuracy": 0.713319,
+      "precision": 0.846389,
+      "recall": 0.585613,
+      "f1": 0.692257,
+      "false_positive_rate": 0.130216,
+      "false_negative_rate": 0.414387,
+      "roc_auc": 0.815051,
+      "pr_auc": 0.806146,
+      "confusion": {
+        "tn": 32182,
+        "fp": 4818,
+        "fn": 18785,
+        "tp": 26547
+      },
+      "rows": 82332,
+      "flagged_share_by_class": {
+        "Analysis": 0.847858,
+        "Backdoor": 0.886792,
+        "DoS": 0.598679,
+        "Exploits": 0.268415,
+        "Fuzzers": 0.281095,
+        "Generic": 0.954798,
+        "Normal": 0.130216,
+        "Reconnaissance": 0.08238,
+        "Shellcode": 0.005291,
+        "Worms": 0.181818
+      }
+    },
+    "test_diagnostic_no_train_fit_match": {
+      "label": "DIAGNOSTIC SUBSET - test rows with no feature-identical row in train_fit. Not a replacement benchmark: the primary result is the full published test partition.",
+      "threshold": 95.0,
+      "accuracy": 0.719735,
+      "precision": 0.847301,
+      "recall": 0.568419,
+      "f1": 0.680392,
+      "false_positive_rate": 0.113141,
+      "false_negative_rate": 0.431581,
+      "roc_auc": 0.817836,
+      "pr_auc": 0.808028,
+      "confusion": {
+        "tn": 31793,
+        "fp": 4056,
+        "fn": 17088,
+        "tp": 22506
+      },
+      "rows": 75443,
+      "flagged_share_by_class": {
+        "Analysis": 0.873702,
+        "Backdoor": 0.88601,
+        "DoS": 0.501621,
+        "Exploits": 0.196111,
+        "Fuzzers": 0.265038,
+        "Generic": 0.951747,
+        "Normal": 0.113141,
+        "Reconnaissance": 0.049921,
+        "Shellcode": 0.00542,
+        "Worms": 0.181818
+      }
+    },
+    "test_diagnostic_distinct_feature_rows": {
+      "label": "DIAGNOSTIC SUBSET - one row per distinct feature combination in the test partition (the first occurrence, with its own label). Not a replacement benchmark: the primary result is the full published test partition.",
+      "threshold": 95.0,
+      "accuracy": 0.655878,
+      "precision": 0.582773,
+      "recall": 0.210726,
+      "f1": 0.309529,
+      "false_positive_rate": 0.087105,
+      "false_negative_rate": 0.789274,
+      "roc_auc": 0.711734,
+      "pr_auc": 0.541269,
+      "confusion": {
+        "tn": 31221,
+        "fp": 2979,
+        "fn": 15585,
+        "tp": 4161
+      },
+      "rows": 53946,
+      "flagged_share_by_class": {
+        "Analysis": 0.778846,
+        "Backdoor": 0.185714,
+        "DoS": 0.157414,
+        "Exploits": 0.052203,
+        "Fuzzers": 0.091716,
+        "Generic": 0.787912,
+        "Normal": 0.087105,
+        "Reconnaissance": 0.018226,
+        "Shellcode": 0.005305,
+        "Worms": 0.186047
+      }
+    }
+  },
+  "hybrid_on_test": {
+    "classifier_only": {
+      "accuracy": 0.864269,
+      "precision": 0.811942,
+      "recall": 0.98061,
+      "f1": 0.88834,
+      "false_positive_rate": 0.27827,
+      "false_negative_rate": 0.01939,
+      "confusion": {
+        "tn": 26704,
+        "fp": 10296,
+        "fn": 879,
+        "tp": 44453
+      }
+    },
+    "classifier_or_anomaly": {
+      "accuracy": 0.823191,
+      "precision": 0.763579,
+      "recall": 0.983345,
+      "f1": 0.859639,
+      "false_positive_rate": 0.373027,
+      "false_negative_rate": 0.016655,
+      "confusion": {
+        "tn": 23198,
+        "fp": 13802,
+        "fn": 755,
+        "tp": 44577
+      }
+    },
+    "note": "classifier_or_anomaly counts 'suspicious' verdicts as flagged."
+  },
+  "selected_model_on_unique_test_rows": {
+    "rows": 53946,
+    "multiclass": {
+      "accuracy": 0.739517,
+      "macro_f1": 0.57733,
+      "weighted_f1": 0.776209
+    },
+    "binary_at_tuned_threshold": {
+      "threshold": 0.595483,
+      "accuracy": 0.815556,
+      "precision": 0.673491,
+      "recall": 0.962929,
+      "f1": 0.792613,
+      "false_positive_rate": 0.269532,
+      "false_negative_rate": 0.037071,
+      "roc_auc": 0.964085,
+      "pr_auc": 0.949043,
+      "confusion": {
+        "tn": 24982,
+        "fp": 9218,
+        "fn": 732,
+        "tp": 19014
+      }
+    }
+  },
+  "total_seconds": 58.2
+}
