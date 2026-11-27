@@ -40,6 +40,58 @@ RAM, no GPU) and needs no cloud service.
 One process serves both the API (`/api/v1`) and the dashboard (`/`) on
 http://127.0.0.1:8000/, on this computer only.
 
+## Application screenshots
+
+Captured from a local installation (Brave, 75% zoom) after two 200-row demo uploads.
+Usernames are redacted: each occurrence is covered by an `admin (redacted)` label.
+Apart from cropping and those labels, the images are unedited.
+
+### Overview
+
+![Overview: model warning banner, summary counts, alerts by severity and 14-day activity](docs/screenshots/dashboard.png)
+*Overview: summary counts, alerts by severity and the last 14 days of activity.*
+
+![Overview, lower part: alert status, alerts by category, recent runs and system readiness](docs/screenshots/dashboard-lower.png)
+*Overview, lower part: alert status, alerts by category, recent runs and system readiness.*
+
+### Alerts
+
+![Alert list with filters, showing alerts 61 to 53 with severity, category, protocol, flows, score and status](docs/screenshots/alerts.png)
+*Alert list: filters, severity band, category, protocol/service/state, flow count, score and status.*
+
+![Alert 1 detail: alert fields, actions, member flows and the start of its history](docs/screenshots/alert-detail.png)
+*Alert detail (Generic #1, resolved): alert fields, actions, member flows and history.*
+
+![Alert 1 detail, lower part: remaining member flows and the rest of its history](docs/screenshots/alert-detail-lower.png)
+*Alert detail, lower part: the remaining member flows and the rest of the 7-event history (resolve, reopen, resolve).*
+
+### Detection runs
+
+![Detection runs: CSV upload panel and run history](docs/screenshots/detection-runs.png)
+*Detection runs: CSV upload and the history of completed runs.*
+
+### Model and evaluation
+
+![Model page: provisional-model warning, active model and headline test-set metrics](docs/screenshots/model-evaluation.png)
+*Model page: the provisional-model warning, the active model and its UNSW-NB15 test-set metrics.*
+
+![Model page, lower part: per-category metrics and confusion matrix](docs/screenshots/model-evaluation-lower.png)
+*Model page, lower part: per-category metrics and the confusion matrix.*
+
+### Administration
+
+![System status: readiness and model checks](docs/screenshots/system-status.png)
+*System status (admin only): readiness and the model checks.*
+
+![System status, lower part: all model checks passing and operator commands](docs/screenshots/system-status-lower.png)
+*System status, lower part: all 13 model checks passing, and the operator commands.*
+
+![Audit log with filters and the newest entries](docs/screenshots/audit-log.png)
+*Audit log (admin only): filters and the newest entries.*
+
+![Audit log, older entries: alert actions, upload, run and sign-ins](docs/screenshots/audit-log-lower.png)
+*Audit log, older entries: alert assignment and acknowledgement, an upload and its run, and sign-ins, including a failed one.*
+
 ## First-time setup (Windows)
 
 You need:
