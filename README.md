@@ -154,7 +154,7 @@ powershell -ExecutionPolicy Bypass -File scripts\train_models.ps1
 
 **4. Start the dashboard.**
 
-```powershell
+```Powershell
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -Open
 ```
 
